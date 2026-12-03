@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head><meta charset="utf-8"><title>Пристрої (Flask)</title></head>
+<body>
+  <h1>Пристрої</h1>
+  <ul>
+    {% for id, device in devices.items() %}
+      <li><a href="{{ url_for('device_detail', device_id=id) }}">{{ device.name }}</a> ({{ device.serial }})</li>
+    {% else %}
+      <li>Пристроїв немає</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
