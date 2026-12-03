@@ -1,0 +1,109 @@
+[
+  {
+    "variant": 21,
+    "scenario": "Кімната робототехніки",
+    "devices": [
+      {
+        "name": "Робот стенд",
+        "serial": "V21-A"
+      },
+      {
+        "name": "Робот батарея",
+        "serial": "V21-B"
+      },
+      {
+        "name": "Офіс",
+        "serial": "V21-C"
+      }
+    ],
+    "passports": [
+      {
+        "serial": "V21-A",
+        "location": "Стенд руху"
+      },
+      {
+        "serial": "V21-B",
+        "location": "Стіл батарей"
+      }
+    ],
+    "tags": [
+      "Роботика",
+      "Живлення",
+      "Резерв"
+    ],
+    "device_tags": {
+      "V21-A": [
+        "Роботика",
+        "Живлення"
+      ],
+      "V21-B": [
+        "Роботика"
+      ],
+      "V21-C": [
+        "Резерв"
+      ]
+    },
+    "measurements": [
+      {
+        "serial": "V21-A",
+        "temperature": "30.00",
+        "measured_at": "2026-10-21T08:00:00+00:00"
+      },
+      {
+        "serial": "V21-A",
+        "temperature": "32.00",
+        "measured_at": "2026-10-21T08:30:00+00:00"
+      },
+      {
+        "serial": "V21-A",
+        "temperature": "31.00",
+        "measured_at": "2026-10-21T09:00:00+00:00"
+      },
+      {
+        "serial": "V21-A",
+        "temperature": "41.00",
+        "measured_at": "2026-10-21T09:30:00+00:00"
+      },
+      {
+        "serial": "V21-A",
+        "temperature": "33.00",
+        "measured_at": "2026-10-21T10:00:00+00:00"
+      },
+      {
+        "serial": "V21-B",
+        "temperature": "36.00",
+        "measured_at": "2026-10-21T08:00:00+00:00"
+      },
+      {
+        "serial": "V21-B",
+        "temperature": "35.00",
+        "measured_at": "2026-10-21T08:30:00+00:00"
+      },
+      {
+        "serial": "V21-B",
+        "temperature": "38.00",
+        "measured_at": "2026-10-21T09:00:00+00:00"
+      },
+      {
+        "serial": "V21-B",
+        "temperature": "42.00",
+        "measured_at": "2026-10-21T09:30:00+00:00"
+      },
+      {
+        "serial": "V21-B",
+        "temperature": "37.00",
+        "measured_at": "2026-10-21T10:00:00+00:00"
+      }
+    ],
+    "search": {
+      "q": "Робот",
+      "expected_serials": [
+        "V21-A",
+        "V21-B"
+      ],
+      "no_match": "неіснуючий-зразок"
+    },
+    "threshold": "40",
+    "extra_criterion": "На сторінці пристрою позначайте перевищення temperature > 40. Рівність порогу не є перевищенням."
+  }
+]

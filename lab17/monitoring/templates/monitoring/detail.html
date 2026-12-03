@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>{{ device.name }}</title>
+</head>
+<body>
+  <h1>{{ device.name }}</h1>
+  <p>Серійний номер: {{ device.serial }}</p>
+  <p>Паспорт:
+    {% if device.passport %}{{ device.passport.location }}{% else %}немає{% endif %}
+  </p>
+  <p>Мітки:
+    {% for tag in device.tags.all %}{{ tag.name }}{% if not forloop.last %}, {% endif %}{% empty %}немає{% endfor %}
+  </p>
+  <h2>Вимірювання (від найновішого)</h2>
+  <ul>
+    {% for m in measurements %}
+      <li>{{ m.measured_at|date:"Y-m-d H:i" }} — {{ m.temperature|floatformat:2 }} °C</li>
+    {% empty %}
+      <li>немає даних</li>
+    {% endfor %}
+  </ul>
+  <p><a href="{% url 'monitoring:index' %}">До переліку</a></p>
+</body>
+</html>
