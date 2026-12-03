@@ -1,0 +1,19 @@
+{% extends "monitoring/base.html" %}
+{% block content %}
+<h1>Пристрої</h1>
+<form method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Пошук">
+  <button type="submit">Знайти</button>
+</form>
+{% if devices %}
+<ul>
+{% for d in devices %}
+  <li><a href="{% url 'monitoring:detail' d.pk %}">{{ d.name }}</a> ({{ d.serial }}),
+  вимірювань: {{ d.measurement_count }},
+  середня: {% if d.avg_temperature is not None %}{{ d.avg_temperature|floatformat:2 }}{% else %}—{% endif %}</li>
+{% endfor %}
+</ul>
+{% else %}
+<p>Пристроїв не знайдено.</p>
+{% endif %}
+{% endblock %}

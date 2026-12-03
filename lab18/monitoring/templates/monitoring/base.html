@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><title>{% block title %}Моніторинг{% endblock %}</title></head>
+<body>
+<nav><a href="{% url 'monitoring:list' %}">Пристрої</a> |
+<a href="{% url 'monitoring:measurement_new' %}">Нове вимірювання</a></nav>
+<hr>
+{% block content %}{% endblock %}
+</body>
+</html>

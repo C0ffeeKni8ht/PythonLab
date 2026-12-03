@@ -1,0 +1,19 @@
+{% extends "monitoring/base.html" %}
+{% block content %}
+<h1>{{ device.name }} ({{ device.serial }})</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if device.passport %}<p>Місце: {{ device.passport.location }}</p>{% endif %}
+<p>Мітки: {% for t in device.tags.all %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</p>
+<p>Середня температура: {% if device.avg_temperature is not None %}{{ device.avg_temperature|floatformat:2 }}{% else %}—{% endif %}</p>
+{% if measurements %}
+<table>
+<tr><th>Час (UTC)</th><th>Температура, °C</th><th>Стан</th></tr>
+{% for m in measurements %}
+<tr><td>{{ m.measured_at|date:"Y-m-d H:i" }}</td><td>{{ m.temperature }}</td>
+<td>{% if m.exceeds_threshold %}<strong class="alert">ПЕРЕВИЩЕННЯ</strong>{% else %}норма{% endif %}</td></tr>
+{% endfor %}
+</table>
+{% else %}
+<p>Вимірювань немає.</p>
+{% endif %}
+{% endblock %}
